@@ -1,6 +1,6 @@
 {
   "name": "@ptzburn/shadcn-solid",
-  "version": "0.2.0-beta.0",
+  "version": "0.3.0-beta.0",
   "description": "Unstyled components for Solid.",
   "keywords": [
     "accessible",
@@ -33,6 +33,11 @@
       "types": "./dist/message-scroller/index.d.ts",
       "solid": "./dist/message-scroller/index.jsx",
       "default": "./dist/message-scroller/index.js"
+    },
+    "./questionnaire": {
+      "types": "./dist/questionnaire/index.d.ts",
+      "solid": "./dist/questionnaire/index.jsx",
+      "default": "./dist/questionnaire/index.js"
     }
   },
   "publishConfig": {
