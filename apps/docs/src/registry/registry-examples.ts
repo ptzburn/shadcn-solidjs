@@ -3734,4 +3734,404 @@ export const examples: Registry = [
       },
     ],
   },
+  {
+    name: "code-block-actions",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-actions.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-ansi",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-ansi.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-basic",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-basic.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-chat",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-chat.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-demo",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-demo.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-destructive",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-destructive.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-diff",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-diff.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-floating-actions",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-floating-actions.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-header",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-header.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-height",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-height.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-highlighted-lines",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-highlighted-lines.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-highlighting",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-highlighting.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-languages",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-languages.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-line-numbers",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-line-numbers.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-markdown",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-markdown.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-show-more",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-show-more.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-show-more-scroll",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-show-more-scroll.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-size",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-size.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-start-line",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-start-line.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-streaming",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-streaming.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-tabs",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-tabs.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-typeset",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-typeset.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-wrap",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-wrap.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-demo",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-demo.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-collapsible",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-collapsible.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-commit",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-commit.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-description",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-description.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-dialog",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-dialog.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-group",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-group.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-link",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-link.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-open",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-open.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-sheet",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-sheet.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-sources",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-sources.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-static",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-static.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-status",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-status.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-steps",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-steps.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-thinking",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-thinking.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-tool-calls",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-tool-calls.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "trace-turn",
+    type: "example",
+    files: [
+      {
+        path: "example/trace-turn.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "code-block-trace",
+    type: "example",
+    files: [
+      {
+        path: "example/code-block-trace.tsx",
+        type: "example",
+      },
+    ],
+  },
 ];

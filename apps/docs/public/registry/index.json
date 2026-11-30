@@ -652,6 +652,19 @@
     "type": "ui"
   },
   {
+    "name": "trace",
+    "dependencies": [
+      "@kobalte/core"
+    ],
+    "registryDependencies": [
+      "collapsible"
+    ],
+    "files": [
+      "ui/trace.tsx"
+    ],
+    "type": "ui"
+  },
+  {
     "name": "tooltip",
     "dependencies": [
       "@kobalte/core"

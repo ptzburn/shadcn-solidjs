@@ -163,14 +163,16 @@ import type { RegistryIndex } from "~/registry/schema.ts"
 export const Meta: RegistryIndex = {
 `;
   for (const item of items) {
-    // Themes carry no files; lib and hook items are plain modules rather
-    // than components the docs site can lazily render.
-    if (item.type === "theme" || item.type === "lib" || item.type === "hook") {
+    // Themes carry no files. lib and hook items are listed so the docs can
+    // show their source, but they are plain modules rather than components
+    // the docs site can lazily render.
+    if (item.type === "theme") {
       continue;
     }
     const componentPath = item.files[0]?.path;
+    const renderable = item.type !== "lib" && item.type !== "hook";
     const component =
-      withComponents && componentPath
+      withComponents && renderable && componentPath
         ? `\n    component: lazy(() => import("~/registry/${componentPath}")),`
         : "";
     source += `

@@ -58,7 +58,10 @@ export default function rehypeComponent() {
 
         // The consumer path doubles as the code block title, like the
         // upstream title="components/ui/…" on every ComponentSource.
-        const title = component.files[0].path.replace(/^registry\//, "components/");
+        const title = component.files[0].path
+          .replace(/^registry\/lib\//, "lib/")
+          .replace(/^registry\/hook\//, "lib/hooks/")
+          .replace(/^registry\//, "components/");
 
         node.children?.push(
           u("element", {

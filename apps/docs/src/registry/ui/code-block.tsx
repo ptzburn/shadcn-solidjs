@@ -4,7 +4,7 @@ import { IconPlaceholder } from "~/registry/icons/icon-placeholder.tsx";
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import type { Component } from "solid-js";
-import { createEffect, createSignal, For, omit, Show } from "solid-js";
+import { children, createEffect, createSignal, For, omit, Show } from "solid-js";
 import type { ButtonProps } from "./button.tsx";
 import { Button } from "./button.tsx";
 
@@ -154,6 +154,7 @@ type CodeBlockContentProps = ComponentProps<"pre"> & {
 
 const CodeBlockContent: Component<CodeBlockContentProps> = (props) => {
   const others = omit(props, "class", "children", "style", "wrap", "lineNumbers", "startLine");
+  const content = children(() => props.children);
   const style = () => {
     const counterReset = `line ${(props.startLine ?? 1) - 1}`;
     return typeof props.style === "string"
@@ -178,11 +179,8 @@ const CodeBlockContent: Component<CodeBlockContentProps> = (props) => {
         data-slot="code-block-code"
         class="cn-code-block-code grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0"
       >
-        <Show
-          when={props.lineNumbers && typeof props.children === "string"}
-          fallback={props.children}
-        >
-          <For each={splitLines(props.children as string)}>
+        <Show when={props.lineNumbers && typeof content() === "string"} fallback={content()}>
+          <For each={splitLines(content() as string)}>
             {(line) => <CodeBlockLine>{line}</CodeBlockLine>}
           </For>
         </Show>
@@ -218,6 +216,7 @@ const isEmpty = (children: unknown) =>
 
 const CodeBlockLine: Component<CodeBlockLineProps> = (props) => {
   const others = omit(props, "class", "variant", "children");
+  const content = children(() => props.children);
   return (
     <span
       data-slot="code-block-line"
@@ -226,7 +225,7 @@ const CodeBlockLine: Component<CodeBlockLineProps> = (props) => {
       {...others}
     >
       <span data-slot="code-block-line-content" class="min-w-0">
-        {isEmpty(props.children) ? "\n" : props.children}
+        {isEmpty(content()) ? "\n" : content()}
       </span>
     </span>
   );

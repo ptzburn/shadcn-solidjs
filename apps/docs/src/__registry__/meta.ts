@@ -787,6 +787,19 @@ export const Meta: RegistryIndex = {
       },
     ],
   },
+  trace: {
+    name: "trace",
+    description: "",
+    type: "ui",
+    registryDependencies: ["collapsible"],
+    files: [
+      {
+        path: "registry/ui/trace.tsx",
+        type: "ui",
+        target: "",
+      },
+    ],
+  },
   tooltip: {
     name: "tooltip",
     description: "",
@@ -796,6 +809,58 @@ export const Meta: RegistryIndex = {
       {
         path: "registry/ui/tooltip.tsx",
         type: "ui",
+        target: "",
+      },
+    ],
+  },
+  utils: {
+    name: "utils",
+    description: "",
+    type: "lib",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/lib/utils.ts",
+        type: "lib",
+        target: "",
+      },
+    ],
+  },
+  "use-media-query": {
+    name: "use-media-query",
+    description: "",
+    type: "hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hook/use-media-query.ts",
+        type: "hook",
+        target: "",
+      },
+    ],
+  },
+  highlighter: {
+    name: "highlighter",
+    description: "",
+    type: "lib",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/lib/highlighter.ts",
+        type: "lib",
+        target: "",
+      },
+    ],
+  },
+  "use-highlighted-code": {
+    name: "use-highlighted-code",
+    description: "",
+    type: "hook",
+    registryDependencies: ["highlighter"],
+    files: [
+      {
+        path: "registry/hook/use-highlighted-code.tsx",
+        type: "hook",
         target: "",
       },
     ],
@@ -5579,6 +5644,526 @@ export const Meta: RegistryIndex = {
     files: [
       {
         path: "registry/example/tooltip-sides.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-actions": {
+    name: "code-block-actions",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-actions.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-ansi": {
+    name: "code-block-ansi",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-ansi.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-basic": {
+    name: "code-block-basic",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-basic.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-chat": {
+    name: "code-block-chat",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-chat.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-demo": {
+    name: "code-block-demo",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-demo.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-destructive": {
+    name: "code-block-destructive",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-destructive.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-diff": {
+    name: "code-block-diff",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-diff.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-floating-actions": {
+    name: "code-block-floating-actions",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-floating-actions.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-header": {
+    name: "code-block-header",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-header.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-height": {
+    name: "code-block-height",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-height.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-highlighted-lines": {
+    name: "code-block-highlighted-lines",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-highlighted-lines.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-highlighting": {
+    name: "code-block-highlighting",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-highlighting.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-languages": {
+    name: "code-block-languages",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-languages.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-line-numbers": {
+    name: "code-block-line-numbers",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-line-numbers.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-markdown": {
+    name: "code-block-markdown",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-markdown.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-show-more": {
+    name: "code-block-show-more",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-show-more.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-show-more-scroll": {
+    name: "code-block-show-more-scroll",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-show-more-scroll.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-size": {
+    name: "code-block-size",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-size.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-start-line": {
+    name: "code-block-start-line",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-start-line.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-streaming": {
+    name: "code-block-streaming",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-streaming.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-tabs": {
+    name: "code-block-tabs",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-tabs.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-typeset": {
+    name: "code-block-typeset",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-typeset.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-wrap": {
+    name: "code-block-wrap",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-wrap.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-demo": {
+    name: "trace-demo",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-demo.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-collapsible": {
+    name: "trace-collapsible",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-collapsible.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-commit": {
+    name: "trace-commit",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-commit.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-description": {
+    name: "trace-description",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-description.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-dialog": {
+    name: "trace-dialog",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-dialog.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-group": {
+    name: "trace-group",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-group.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-link": {
+    name: "trace-link",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-link.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-open": {
+    name: "trace-open",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-open.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-sheet": {
+    name: "trace-sheet",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-sheet.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-sources": {
+    name: "trace-sources",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-sources.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-static": {
+    name: "trace-static",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-static.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-status": {
+    name: "trace-status",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-status.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-steps": {
+    name: "trace-steps",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-steps.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-thinking": {
+    name: "trace-thinking",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-thinking.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-tool-calls": {
+    name: "trace-tool-calls",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-tool-calls.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "trace-turn": {
+    name: "trace-turn",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/trace-turn.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "code-block-trace": {
+    name: "code-block-trace",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/example/code-block-trace.tsx",
         type: "example",
         target: "",
       },

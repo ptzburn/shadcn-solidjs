@@ -627,6 +627,21 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "trace",
+      "type": "registry:ui",
+      "dependencies": [
+        "@kobalte/core@2.0.0"
+      ],
+      "devDependencies": [
+        "unplugin-icons",
+        "@iconify-json/ph"
+      ],
+      "registryDependencies": [
+        "https://shadcn-solidjs.com/r/styles/sera/icons/ph/collapsible.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tooltip",
       "type": "registry:ui",
       "dependencies": [

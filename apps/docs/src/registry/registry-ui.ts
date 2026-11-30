@@ -697,6 +697,18 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "trace",
+    type: "ui",
+    dependencies: ["@kobalte/core"],
+    registryDependencies: ["collapsible"],
+    files: [
+      {
+        path: "ui/trace.tsx",
+        type: "ui",
+      },
+    ],
+  },
+  {
     name: "tooltip",
     type: "ui",
     dependencies: ["@kobalte/core"],
