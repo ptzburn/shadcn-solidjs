@@ -427,7 +427,7 @@ export const ui: Registry = [
   {
     name: "message-scroller",
     type: "ui",
-    dependencies: ["@ptzburn/shadcn-solid@^0.2.0-beta.0", "@kobalte/core"],
+    dependencies: ["@ptzburn/shadcn-solid@^0.3.0-beta.0", "@kobalte/core"],
     registryDependencies: ["button"],
     files: [
       {
