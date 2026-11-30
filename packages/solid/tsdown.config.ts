@@ -10,6 +10,7 @@ function generateConfig(jsx: boolean): UserConfig {
     dts: jsx ? false : { tsconfig: "./tsconfig.json" },
     entry: {
       "message-scroller/index": "src/message-scroller/index.ts",
+      "questionnaire/index": "src/questionnaire/index.ts",
     },
     outDir: "dist",
     treeshake: true,

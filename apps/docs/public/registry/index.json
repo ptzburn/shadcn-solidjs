@@ -412,7 +412,7 @@
   {
     "name": "message-scroller",
     "dependencies": [
-      "@ptzburn/shadcn-solid@^0.2.0-beta.0",
+      "@ptzburn/shadcn-solid@^0.3.0-beta.0",
       "@kobalte/core"
     ],
     "registryDependencies": [
@@ -471,6 +471,20 @@
     ],
     "files": [
       "ui/progress.tsx"
+    ],
+    "type": "ui"
+  },
+  {
+    "name": "questionnaire",
+    "dependencies": [
+      "@ptzburn/shadcn-solid@^0.3.0-beta.0",
+      "@kobalte/core"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "files": [
+      "ui/questionnaire.tsx"
     ],
     "type": "ui"
   },

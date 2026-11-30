@@ -2884,6 +2884,147 @@ export const examples: Registry = [
     ],
   },
   {
+    name: "questionnaire-demo",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-demo.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-animated",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-animated.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-card",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-card.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-conditional",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-conditional.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-controlled",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-controlled.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-dialog",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-dialog.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-freeform",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-freeform.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-multiple",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-multiple.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-navigation-state",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-navigation-state.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-progress",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-progress.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-resume",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-resume.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-shortcuts",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-shortcuts.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-skip",
+    type: "example",
+    files: [
+      {
+        path: "example/questionnaire-skip.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
+    name: "questionnaire-validation",
+    type: "example",
+    dependencies: ["zod"],
+    files: [
+      {
+        path: "example/questionnaire-validation.tsx",
+        type: "example",
+      },
+    ],
+  },
+  {
     name: "radio-group-choice-card",
     type: "example",
     files: [

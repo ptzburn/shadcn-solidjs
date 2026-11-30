@@ -26,6 +26,10 @@ export default defineConfig({
         "../../packages/solid/src/message-scroller/index.ts",
         import.meta.url,
       ).pathname,
+      "@ptzburn/shadcn-solid/questionnaire": new URL(
+        "../../packages/solid/src/questionnaire/index.ts",
+        import.meta.url,
+      ).pathname,
     },
   },
   build: {

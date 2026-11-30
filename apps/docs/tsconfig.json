@@ -26,7 +26,8 @@
       "~/*": ["./src/*"],
       "@ptzburn/shadcn-solid/message-scroller": [
         "../../packages/solid/src/message-scroller/index.ts"
-      ]
+      ],
+      "@ptzburn/shadcn-solid/questionnaire": ["../../packages/solid/src/questionnaire/index.ts"]
     }
   },
   "include": ["src", "scripts", "vite.config.ts"]

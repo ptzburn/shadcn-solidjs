@@ -244,6 +244,10 @@ const fullConfig: Config = {
           href: "/docs/components/progress",
         },
         {
+          title: "Questionnaire",
+          href: "/docs/components/questionnaire",
+        },
+        {
           title: "Radio Group",
           href: "/docs/components/radio-group",
         },

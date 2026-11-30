@@ -602,6 +602,20 @@ export const Index: RegistryIndex = {
       },
     ],
   },
+  questionnaire: {
+    name: "questionnaire",
+    description: "",
+    type: "ui",
+    registryDependencies: ["button"],
+    component: lazy(() => import("~/registry/ui/questionnaire.tsx")),
+    files: [
+      {
+        path: "registry/ui/questionnaire.tsx",
+        type: "ui",
+        target: "",
+      },
+    ],
+  },
   "radio-group": {
     name: "radio-group",
     description: "",
@@ -4941,6 +4955,202 @@ export const Index: RegistryIndex = {
     files: [
       {
         path: "registry/example/progress-label.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-demo": {
+    name: "questionnaire-demo",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-demo.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-demo.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-animated": {
+    name: "questionnaire-animated",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-animated.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-animated.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-card": {
+    name: "questionnaire-card",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-card.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-card.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-conditional": {
+    name: "questionnaire-conditional",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-conditional.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-conditional.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-controlled": {
+    name: "questionnaire-controlled",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-controlled.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-controlled.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-dialog": {
+    name: "questionnaire-dialog",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-dialog.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-dialog.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-freeform": {
+    name: "questionnaire-freeform",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-freeform.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-freeform.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-multiple": {
+    name: "questionnaire-multiple",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-multiple.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-multiple.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-navigation-state": {
+    name: "questionnaire-navigation-state",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-navigation-state.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-navigation-state.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-progress": {
+    name: "questionnaire-progress",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-progress.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-progress.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-resume": {
+    name: "questionnaire-resume",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-resume.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-resume.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-shortcuts": {
+    name: "questionnaire-shortcuts",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-shortcuts.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-shortcuts.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-skip": {
+    name: "questionnaire-skip",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-skip.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-skip.tsx",
+        type: "example",
+        target: "",
+      },
+    ],
+  },
+  "questionnaire-validation": {
+    name: "questionnaire-validation",
+    description: "",
+    type: "example",
+    registryDependencies: undefined,
+    component: lazy(() => import("~/registry/example/questionnaire-validation.tsx")),
+    files: [
+      {
+        path: "registry/example/questionnaire-validation.tsx",
         type: "example",
         target: "",
       },
