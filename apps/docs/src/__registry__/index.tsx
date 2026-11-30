@@ -230,6 +230,20 @@ export const Index: RegistryIndex = {
       },
     ],
   },
+  "code-block": {
+    name: "code-block",
+    description: "",
+    type: "ui",
+    registryDependencies: ["button", "use-highlighted-code"],
+    component: lazy(() => import("~/registry/ui/code-block.tsx")),
+    files: [
+      {
+        path: "registry/ui/code-block.tsx",
+        type: "ui",
+        target: "",
+      },
+    ],
+  },
   combobox: {
     name: "combobox",
     description: "",

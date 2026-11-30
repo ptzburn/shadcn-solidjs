@@ -1934,6 +1934,15 @@
       @apply mt-2 mb-1 ml-[calc(--spacing(2)-1px)] border-l pr-1 pl-4 leading-relaxed;
     }
 
+    .cn-trace-collapsible {
+    }
+
+    .cn-trace-title {
+    }
+
+    .cn-trace-description {
+    }
+
     /* MARK: Code Block */
     .cn-code-block {
       @apply rounded-lg text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50;
@@ -1984,6 +1993,12 @@
 
     .cn-code-block-line-variant-removed {
       @apply bg-destructive/10 after:text-destructive after:content-['−'];
+    }
+
+    .cn-code-block-code {
+    }
+
+    .cn-code-block-line-variant-default {
     }
 
     /* MARK: Message Scroller */

@@ -170,6 +170,22 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-block",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [
+        "unplugin-icons",
+        "@iconify-json/ph"
+      ],
+      "registryDependencies": [
+        "https://shadcn-solidjs.com/r/styles/maia/icons/ph/button.json",
+        "https://shadcn-solidjs.com/r/styles/maia/icons/ph/use-highlighted-code.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "combobox",
       "type": "registry:ui",
       "dependencies": [
@@ -630,6 +646,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "use-media-query",
       "type": "registry:hook"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "highlighter",
+      "type": "registry:lib",
+      "dependencies": [
+        "shiki"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "use-highlighted-code",
+      "type": "registry:hook",
+      "registryDependencies": [
+        "https://shadcn-solidjs.com/r/styles/maia/icons/ph/highlighter.json"
+      ]
     }
   ]
 }

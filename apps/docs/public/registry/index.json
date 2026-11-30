@@ -177,6 +177,20 @@
     "type": "ui"
   },
   {
+    "name": "code-block",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "registryDependencies": [
+      "button",
+      "use-highlighted-code"
+    ],
+    "files": [
+      "ui/code-block.tsx"
+    ],
+    "type": "ui"
+  },
+  {
     "name": "combobox",
     "dependencies": [
       "@kobalte/core"

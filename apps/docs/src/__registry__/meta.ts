@@ -212,6 +212,19 @@ export const Meta: RegistryIndex = {
       },
     ],
   },
+  "code-block": {
+    name: "code-block",
+    description: "",
+    type: "ui",
+    registryDependencies: ["button", "use-highlighted-code"],
+    files: [
+      {
+        path: "registry/ui/code-block.tsx",
+        type: "ui",
+        target: "",
+      },
+    ],
+  },
   combobox: {
     name: "combobox",
     description: "",
