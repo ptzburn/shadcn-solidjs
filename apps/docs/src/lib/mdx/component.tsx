@@ -1,4 +1,5 @@
 import fs from "fs";
+import { toDisplaySource } from "./display-source.ts";
 import path from "path";
 
 import type { Node, Parent } from "unist";
@@ -53,14 +54,14 @@ export default function rehypeComponent() {
         const filePath = path.join(srcDir, component.files[0].path);
         let source = toConsumerSource(fs.readFileSync(filePath, "utf-8"));
 
-        source = source.replaceAll("~/registry/", "~/components/");
+        source = toDisplaySource(source);
         source = source.replaceAll("export default", "export");
 
         // The consumer path doubles as the code block title, like the
         // upstream title="components/ui/…" on every ComponentSource.
         const title = component.files[0].path
           .replace(/^registry\/lib\//, "lib/")
-          .replace(/^registry\/hook\//, "lib/hooks/")
+          .replace(/^registry\/hook\//, "hooks/")
           .replace(/^registry\//, "components/");
 
         node.children?.push(
@@ -100,7 +101,7 @@ export default function rehypeComponent() {
         const filePath = path.join(srcDir, component.files[0].path);
         let source = toConsumerSource(fs.readFileSync(filePath, "utf-8"));
 
-        source = source.replaceAll("~/registry/", "~/components/");
+        source = toDisplaySource(source);
         source = source.replaceAll("export default", "export");
 
         node.children?.push(

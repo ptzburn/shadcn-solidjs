@@ -145,7 +145,7 @@ const TraceCollapsibleContent = <T extends ValidComponent = "div">(
   return (
     <CollapsibleContent
       data-slot="trace-collapsible-content"
-      class="cn-trace-collapsible-content min-w-0 overflow-hidden data-closed:animate-collapsible-up data-expanded:animate-collapsible-down"
+      class="cn-trace-collapsible-content min-w-0 overflow-hidden transition-[visibility] data-closed:invisible data-closed:h-0 data-closed:animate-collapsible-up data-expanded:animate-collapsible-down"
       {...others}
     >
       <div

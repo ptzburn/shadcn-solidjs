@@ -325,7 +325,7 @@ ANSI colors do not carry from one line to the next.
 ```tsx
 import { createAsync, query } from "@solidjs/router";
 import { highlightCode } from "~/lib/highlighter";
-import { HighlightedLine } from "~/lib/hooks/use-highlighted-code";
+import { HighlightedLine } from "~/hooks/use-highlighted-code";
 
 const getHighlightedCode = query(async (code: string, language: string) => {
   "use server";
@@ -363,18 +363,23 @@ A streamed reply is Markdown, and its code arrives as fenced blocks. Split the t
 
 <ComponentPreview name="code-block-markdown" previewClassName="h-auto" />
 
-The example splits the text with a small `splitFences` function. Any Markdown renderer works the same way: hand its fenced code to a component that renders a `CodeBlock`, and keep inline code inline.
+The example splits the text with a small `splitFences` function. Render the parts with `keyed={false}`, so a fence that grows keeps its `CodeBlock` instead of being rebuilt on every token. Any Markdown renderer works the same way: hand its fenced code to a component that renders a `CodeBlock`, and keep inline code inline.
 
 ```tsx
-<For each={splitFences(text)}>
-  {(part) =>
-    part.type === "code" ? (
-      <MarkdownCodeBlock code={part.code} language={part.lang} complete={part.complete} />
-    ) : (
-      <Prose text={part.text} />
-    )
-  }
-</For>
+const parts = createMemo(() => splitFences(props.text));
+
+<For each={parts()} keyed={false}>
+  {(part) => (
+    <Show
+      when={part().type === "code" && (part() as CodePart)}
+      fallback={<Prose text={(part() as ProsePart).text} />}
+    >
+      {(code) => (
+        <MarkdownCodeBlock code={code().code} language={code().lang} complete={code().complete} />
+      )}
+    </Show>
+  )}
+</For>;
 ```
 
 ## Accessibility

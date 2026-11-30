@@ -15,6 +15,12 @@ describe("highlightCode", () => {
     expect(await highlightCode("x", "brainfuck")).toBeNull();
   });
 
+  it("returns null for names inherited from Object", async () => {
+    expect(await highlightCode("a b", "constructor")).toBeNull();
+    expect(await highlightCode("a b", "__proto__")).toBeNull();
+    expect(await highlightCode("a b", "toString")).toBeNull();
+  });
+
   it("returns plain data that survives JSON serialization", async () => {
     const lines = await highlightCode("let x = 1\nlet y = 2", "js");
     expect(JSON.parse(JSON.stringify(lines))).toEqual(lines);

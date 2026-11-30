@@ -50,10 +50,10 @@ const getLanguage = (language: string) => {
   if (name === "ansi") {
     return name;
   }
-  if (name in languages) {
+  if (Object.hasOwn(languages, name)) {
     return name as keyof typeof languages;
   }
-  return aliases[name] ?? null;
+  return Object.hasOwn(aliases, name) ? aliases[name]! : null;
 };
 
 const loadHighlighter = async (language: string) => {
