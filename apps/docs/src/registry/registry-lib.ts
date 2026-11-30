@@ -26,4 +26,26 @@ export const lib: Registry = [
       },
     ],
   },
+  {
+    name: "highlighter",
+    type: "lib",
+    dependencies: ["shiki"],
+    files: [
+      {
+        path: "lib/highlighter.ts",
+        type: "lib",
+      },
+    ],
+  },
+  {
+    name: "use-highlighted-code",
+    type: "hook",
+    registryDependencies: ["highlighter"],
+    files: [
+      {
+        path: "hook/use-highlighted-code.tsx",
+        type: "hook",
+      },
+    ],
+  },
 ];

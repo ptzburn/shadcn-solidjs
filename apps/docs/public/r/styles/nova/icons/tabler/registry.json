@@ -170,6 +170,22 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-block",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [
+        "unplugin-icons",
+        "@iconify-json/tabler"
+      ],
+      "registryDependencies": [
+        "https://shadcn-solidjs.com/r/styles/nova/icons/tabler/button.json",
+        "https://shadcn-solidjs.com/r/styles/nova/icons/tabler/use-highlighted-code.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "combobox",
       "type": "registry:ui",
       "dependencies": [
@@ -611,6 +627,21 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "trace",
+      "type": "registry:ui",
+      "dependencies": [
+        "@kobalte/core@2.0.0"
+      ],
+      "devDependencies": [
+        "unplugin-icons",
+        "@iconify-json/tabler"
+      ],
+      "registryDependencies": [
+        "https://shadcn-solidjs.com/r/styles/nova/icons/tabler/collapsible.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tooltip",
       "type": "registry:ui",
       "dependencies": [
@@ -630,6 +661,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "use-media-query",
       "type": "registry:hook"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "highlighter",
+      "type": "registry:lib",
+      "dependencies": [
+        "shiki"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "use-highlighted-code",
+      "type": "registry:hook",
+      "registryDependencies": [
+        "https://shadcn-solidjs.com/r/styles/nova/icons/tabler/highlighter.json"
+      ]
     }
   ]
 }

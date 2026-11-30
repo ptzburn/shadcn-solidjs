@@ -181,6 +181,18 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "code-block",
+    type: "ui",
+    dependencies: ["class-variance-authority"],
+    registryDependencies: ["button", "use-highlighted-code"],
+    files: [
+      {
+        path: "ui/code-block.tsx",
+        type: "ui",
+      },
+    ],
+  },
+  {
     name: "combobox",
     type: "ui",
     dependencies: ["@kobalte/core"],
@@ -680,6 +692,18 @@ export const ui: Registry = [
     files: [
       {
         path: "ui/toggle-group.tsx",
+        type: "ui",
+      },
+    ],
+  },
+  {
+    name: "trace",
+    type: "ui",
+    dependencies: ["@kobalte/core"],
+    registryDependencies: ["collapsible"],
+    files: [
+      {
+        path: "ui/trace.tsx",
         type: "ui",
       },
     ],

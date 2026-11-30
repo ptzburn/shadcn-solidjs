@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-highlighted-code",
+  "type": "registry:hook",
+  "registryDependencies": [
+    "https://shadcn-solidjs.com/r/styles/rhea/icons/ph/highlighter.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/hook/use-highlighted-code.tsx",
+      "content": "import type { HighlightLine, Highlighter, GrammarState } from \"~/lib/highlighter.ts\";\nimport { loadHighlighter } from \"~/lib/highlighter.ts\";\nimport type { Accessor, Component } from \"solid-js\";\nimport { createEffect, createMemo, createSignal, For } from \"solid-js\";\n\ntype Cache = {\n  highlighter: Highlighter | null;\n  text: string;\n  lines: HighlightLine[];\n  state?: GrammarState | undefined;\n};\n\nconst useHighlightedCode = (\n  value: Accessor<string>,\n  language: Accessor<string>,\n): Accessor<(string | HighlightLine)[]> => {\n  const [loaded, setLoaded] = createSignal<{\n    language: string;\n    highlighter: Highlighter | null;\n  } | null>(null);\n\n  createEffect(language, (lang) => {\n    let cancelled = false;\n    loadHighlighter(lang)\n      .then((next) => {\n        if (!cancelled) {\n          setLoaded({ language: lang, highlighter: next });\n        }\n      })\n      .catch(() => {});\n    return () => {\n      cancelled = true;\n    };\n  });\n\n  const highlighter = createMemo(() => {\n    const current = loaded();\n    return current?.language === language() ? current.highlighter : null;\n  });\n\n  let cache: Cache = { highlighter: null, text: \"\", lines: [] };\n\n  return createMemo(() => {\n    const raw = value();\n    const code = raw.endsWith(\"\\n\") ? raw.slice(0, -1) : raw;\n    const current = highlighter();\n    if (!current) {\n      return code.split(\"\\n\");\n    }\n\n    if (cache.highlighter !== current || !code.startsWith(cache.text)) {\n      cache = { highlighter: current, text: \"\", lines: [] };\n    }\n\n    const end = code.lastIndexOf(\"\\n\") + 1;\n    if (end > cache.text.length) {\n      const result = current.highlight(code.slice(cache.text.length, end - 1), cache.state);\n      cache = {\n        highlighter: current,\n        text: code.slice(0, end),\n        lines: [...cache.lines, ...result.lines],\n        state: result.state,\n      };\n    }\n\n    const tail = current.highlight(code.slice(end), cache.state).lines[0] ?? [];\n    return [...cache.lines, tail];\n  });\n};\n\nconst HighlightedLine: Component<{ line: string | HighlightLine }> = (props) => (\n  <>\n    {typeof props.line === \"string\" ? (\n      props.line\n    ) : (\n      <For each={props.line}>\n        {(token) => (\n          <span style={token.style} class=\"text-(--shiki-light) dark:text-(--shiki-dark)\">\n            {token.content}\n          </span>\n        )}\n      </For>\n    )}\n  </>\n);\n\nexport { HighlightedLine, useHighlightedCode };\n",
+      "type": "registry:hook"
+    }
+  ]
+}

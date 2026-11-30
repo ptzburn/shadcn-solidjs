@@ -34,6 +34,13 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
+    // Node would resolve Solid's server build, where effects never run.
+    alias: [
+      {
+        find: /^solid-js$/,
+        replacement: new URL("node_modules/solid-js/dist/solid.js", import.meta.url).pathname,
+      },
+    ],
   },
   // Lazy so that fmt, lint and check never instantiate the plugins: the MDX
   // pipeline and the Solid plugin do real work at construction.

@@ -132,6 +132,10 @@ const fullConfig: Config = {
           href: "/docs/components/checkbox",
         },
         {
+          title: "Code Block",
+          href: "/docs/components/code-block",
+        },
+        {
           title: "Collapsible",
           href: "/docs/components/collapsible",
         },
@@ -310,6 +314,10 @@ const fullConfig: Config = {
         {
           title: "Toggle Group",
           href: "/docs/components/toggle-group",
+        },
+        {
+          title: "Trace",
+          href: "/docs/components/trace",
         },
         {
           title: "Tooltip",
