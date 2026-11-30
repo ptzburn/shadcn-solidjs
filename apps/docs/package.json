@@ -17,7 +17,7 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@kobalte/core": "2.0.0-alpha.5",
+    "@kobalte/core": "2.0.0",
     "@solidjs/meta": "^2.0.0",
     "@solidjs/prerender": "0.3.0",
     "@solidjs/router": "^2.0.1",

@@ -1,13 +1,13 @@
 import * as DrawerPrimitive from "@kobalte/core/drawer";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
-import { type ComponentProps, type JSX, Portal, type ValidComponent } from "@solidjs/web";
+import { type ComponentProps, type JSX, type ValidComponent } from "@solidjs/web";
 import { cn } from "~/lib/utils.ts";
 import type { Component } from "solid-js";
 
 import { omit } from "solid-js";
 
 const Drawer = DrawerPrimitive.Root;
-const DrawerPortal = Portal;
+const DrawerPortal = DrawerPrimitive.Portal;
 
 type DrawerTriggerProps<T extends ValidComponent = "button"> =
   DrawerPrimitive.DrawerTriggerProps<T> & { class?: string | undefined };

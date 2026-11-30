@@ -47,7 +47,7 @@
     "test": "vp test"
   },
   "devDependencies": {
-    "@kobalte/core": "2.0.0-alpha.5",
+    "@kobalte/core": "2.0.0",
     "@solidjs/web": "^2.0.4",
     "@types/jsdom": "^30.0.0",
     "jsdom": "^30.0.1",
