@@ -1,0 +1,491 @@
+---
+title: Questionnaire
+description: A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
+---
+
+<ComponentPreview name="questionnaire-demo" previewClassName="h-auto p-4 sm:p-8" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @shadcn-solidjs/questionnaire
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps class="mb-0 pt-2">
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ptzburn/shadcn-solid@beta @kobalte/core@2.0.0
+```
+
+<Step>Install the following components:</Step>
+
+```bash
+npx shadcn@latest add @shadcn-solidjs/button
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="questionnaire" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+<Callout>
+  The questionnaire behavior ships in the `@ptzburn/shadcn-solid` package. The CLI installs it
+  together with the styled parts in `questionnaire.tsx`.
+</Callout>
+
+## Usage
+
+```tsx
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireDescription,
+  QuestionnaireError,
+  QuestionnaireInput,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from "~/components/ui/questionnaire";
+```
+
+```tsx
+const items = [
+  {
+    name: "direction",
+    required: true,
+    prompt: "What should we prototype next?",
+    description: "Choose a direction or write your own.",
+    choices: [
+      {
+        value: "delegation",
+        label: "Delegation",
+        description: "Show how work moves to a specialist.",
+      },
+      {
+        value: "questions",
+        label: "Question prompts",
+        description: "Show choices while the interface waits.",
+      },
+      { value: "both", label: "Both together" },
+    ],
+    input: { label: "Another answer", placeholder: "Type another answer…" },
+  },
+  {
+    name: "detail",
+    required: false,
+    prompt: "How much detail should it include?",
+    description: "Skip this if you are not sure yet.",
+    choices: [
+      { value: "focused", label: "Focused" },
+      { value: "complete", label: "Complete flow" },
+    ],
+  },
+];
+```
+
+Define the collection once: pass it to `Questionnaire` for server-rendered
+progress, actions, and shortcuts, then map it into the parts.
+
+```tsx
+<Questionnaire items={items} onSubmit={handleSubmit}>
+  <QuestionnaireProgress />
+  <For each={items}>
+    {(question) => (
+      <QuestionnaireItem name={question.name} required={question.required}>
+        <QuestionnaireTitle>{question.prompt}</QuestionnaireTitle>
+        <QuestionnaireDescription>{question.description}</QuestionnaireDescription>
+        <QuestionnaireChoices>
+          <For each={question.choices}>
+            {(choice) => (
+              <QuestionnaireChoice value={choice.value}>
+                <span class="font-medium">{choice.label}</span>
+                <Show when={choice.description}>
+                  {(description) => <span class="text-muted-foreground">{description()}</span>}
+                </Show>
+              </QuestionnaireChoice>
+            )}
+          </For>
+          <Show when={question.input}>
+            {(input) => (
+              <QuestionnaireInput aria-label={input().label} placeholder={input().placeholder} />
+            )}
+          </Show>
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+    )}
+  </For>
+  <QuestionnaireActions>
+    <QuestionnairePrevious />
+    <QuestionnaireSkip />
+    <QuestionnaireNext />
+    <QuestionnaireSubmit />
+  </QuestionnaireActions>
+</Questionnaire>
+```
+
+```tsx
+function handleSubmit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
+  event.preventDefault();
+  const answers = new FormData(event.currentTarget);
+  // answers.get("direction"), answers.getAll(...) for multiple items.
+}
+```
+
+## Composition
+
+```text
+Questionnaire
+├── QuestionnaireProgress
+├── QuestionnaireItem
+│   ├── QuestionnaireTitle
+│   ├── QuestionnaireDescription
+│   ├── QuestionnaireChoices
+│   │   ├── QuestionnaireChoice
+│   │   └── QuestionnaireInput
+│   └── QuestionnaireError
+└── QuestionnaireActions
+    ├── QuestionnairePrevious
+    ├── QuestionnaireSkip
+    ├── QuestionnaireNext
+    └── QuestionnaireSubmit
+```
+
+Questionnaire owns the ordered items, active item, answer state, validation,
+progress, and navigation. The containing page, card, dialog, or drawer owns
+close and cancellation behavior, persistence, transport, and branching.
+
+## Server Rendering
+
+Pass `items` to server-render the active item, progress, actions, and answer
+shortcuts. Without it, the questionnaire learns its items from the mounted
+parts, so the first server-rendered frame cannot know which item is active or
+how many items there are.
+
+## Multiple Selection
+
+Use `multiple` for an item that accepts more than one fixed answer.
+
+<ComponentPreview name="questionnaire-multiple" previewClassName="h-auto p-4 sm:p-8" />
+
+## Freeform Answer
+
+Compose `QuestionnaireInput` with fixed choices when the user can provide another answer.
+
+<ComponentPreview name="questionnaire-freeform" previewClassName="h-auto p-4 sm:p-8" />
+
+## Explicit Skip
+
+Add `QuestionnaireSkip` when an optional item may be intentionally left unanswered.
+
+<ComponentPreview name="questionnaire-skip" previewClassName="h-auto p-4 sm:p-8" />
+
+## Shortcuts
+
+Assign a letter or number key to each answer with `shortcuts`.
+
+<ComponentPreview name="questionnaire-shortcuts" previewClassName="h-auto p-4 sm:p-8" />
+
+## Custom Validation
+
+Combine controlled navigation with an external schema such as Zod to return to an invalid item and present its error.
+
+<ComponentPreview name="questionnaire-validation" previewClassName="h-auto p-4 sm:p-8" />
+
+## Controlled
+
+Control the active item from host state, such as returning to an invalid step.
+
+<ComponentPreview name="questionnaire-controlled" previewClassName="h-auto p-4 sm:p-8" />
+
+## Resume
+
+Restore a saved active item and default answers, then reset changes back to that saved state.
+
+<ComponentPreview name="questionnaire-resume" previewClassName="h-auto p-4 sm:p-8" />
+
+## Conditional Items
+
+Disable items that do not apply to the user's earlier answers.
+
+<ComponentPreview name="questionnaire-conditional" previewClassName="h-auto p-4 sm:p-8" />
+
+## Navigation State
+
+Read item status to opt into disabled navigation and custom action styling.
+
+<ComponentPreview name="questionnaire-navigation-state" previewClassName="h-auto p-4 sm:p-8" />
+
+## Custom Progress
+
+Pass a component to `as` on `QuestionnaireProgress` to build a custom progress
+indicator. It receives the progress state as `data-current` and `data-total`.
+
+<ComponentPreview name="questionnaire-progress" previewClassName="h-auto p-4 sm:p-8" />
+
+## Animated Items
+
+Animate the active item while keeping progress and navigation stationary.
+
+<ComponentPreview name="questionnaire-animated" previewClassName="h-auto p-4 sm:p-8" />
+
+## Card
+
+Compose Questionnaire with Card slots while keeping the question title and description semantic.
+
+<ComponentPreview name="questionnaire-card" previewClassName="h-auto p-4 sm:p-8" />
+
+## Dialog
+
+Compose Questionnaire inside a Dialog while keeping cancellation and dismissal host-owned.
+
+<ComponentPreview name="questionnaire-dialog" previewClassName="h-auto p-4 sm:p-8" />
+
+## Accessibility
+
+`QuestionnaireItem` renders a `fieldset`, and `QuestionnaireTitle` renders its
+`legend`. Descriptions and active errors are associated with the current item,
+and invalid items and answer controls expose `aria-invalid`.
+
+Fixed choices preserve native radio and checkbox behavior. Progress is exposed
+as a named progressbar, navigation uses real buttons, and inactive items and
+actions are hidden and inert. Successful navigation focuses the newly active
+item; failed validation focuses an available answer control.
+
+Always give `QuestionnaireInput` an accessible name with a visible label,
+`aria-label`, or `aria-labelledby`. A placeholder is not a label. When a title
+renders through `as` as something other than a `legend`, give the item
+`aria-labelledby` pointing at the title's `id`, as the Card example does.
+
+### Keyboard Interactions
+
+| Key                            | Description                                                                                               |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `ArrowDown` / `ArrowUp`        | Moves focus between the answers of the active item.                                                       |
+| `ArrowRight`                   | Goes to the next item once the active item is answered or skipped. Ignored inside text fields and radios. |
+| `ArrowLeft`                    | Goes to the previous item. Ignored inside text fields and radios.                                         |
+| `Enter`                        | On a filled answer, confirms the active item: goes to the next item, or submits on the last one.          |
+| `Meta+Enter` / `Control+Enter` | Confirms the active item from anywhere inside it.                                                         |
+| `A`–`Z` / `1`–`9`              | With `shortcuts`, focuses and toggles the answer with that shortcut. Ignored inside text fields.          |
+
+A `onKeyDown` handler on `Questionnaire` runs first; call `event.preventDefault()`
+to opt a key out of the built-in behavior.
+
+## Unstyled
+
+The behavior in `Questionnaire` comes from the `@ptzburn/shadcn-solid`
+package, installed alongside the styled component. To use it directly with
+your own markup and styles, import the namespace object instead of the flat
+styled parts.
+
+```tsx
+import { Questionnaire } from "@ptzburn/shadcn-solid/questionnaire";
+```
+
+```tsx
+<Questionnaire.Root items={items} onSubmit={handleSubmit}>
+  <Questionnaire.Progress />
+  <Questionnaire.Item name="direction" required>
+    <Questionnaire.Title>What should we prototype next?</Questionnaire.Title>
+    <Questionnaire.Choices>
+      <Questionnaire.Choice value="delegation">
+        <Questionnaire.ChoiceInput />
+        <Questionnaire.ChoiceLabel>Delegation</Questionnaire.ChoiceLabel>
+        <Questionnaire.ChoiceShortcut />
+      </Questionnaire.Choice>
+      <Questionnaire.Input aria-label="Another answer" />
+    </Questionnaire.Choices>
+    <Questionnaire.Error />
+  </Questionnaire.Item>
+  <Questionnaire.Previous />
+  <Questionnaire.Skip />
+  <Questionnaire.Next />
+  <Questionnaire.Submit />
+</Questionnaire.Root>
+```
+
+Every part except `Root` (a `form`) and `Item` (a `fieldset`) is polymorphic
+through `as`. A component passed to `as` receives the part's state as the
+`data-*` attributes listed below, for example `props["data-status"]`.
+
+## API Reference
+
+The props and data attributes are identical for the styled component and the
+unstyled parts. Each part also accepts the props of the element it renders.
+
+### Questionnaire
+
+The root `form`. It owns the ordered items, the active item, navigation, and
+validation. Its submit event carries the answers as form data.
+
+| Prop           | Type                                             | Default | Description                                                                                                            |
+| -------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `items`        | `QuestionnaireItemDefinition[]`                  | -       | The ordered item collection, with `name` and optional `required`, `disabled`, and `choices`. Enables server rendering. |
+| `defaultItem`  | `string`                                         | -       | The item that is active on first render, when uncontrolled. Defaults to the first enabled item.                        |
+| `item`         | `string`                                         | -       | The active item, when controlled.                                                                                      |
+| `onItemChange` | `(item: string) => void`                         | -       | Called when navigation changes the active item.                                                                        |
+| `shortcuts`    | `"letters" \| "numbers"`                         | -       | Assigns a key to each fixed answer of the active item.                                                                 |
+| `novalidate`   | `boolean`                                        | `true`  | Skips native form validation; the questionnaire validates each item itself.                                            |
+| `onSubmit`     | `JSX.EventHandler<HTMLFormElement, SubmitEvent>` | -       | Called when the last item is confirmed and every required item is answered.                                            |
+| `onReset`      | `JSX.EventHandler<HTMLFormElement, Event>`       | -       | Called on form reset, before the default answers and item are restored. Call `preventDefault()` to keep them.          |
+| `...props`     | `ComponentProps<"form">`                         | -       | Props spread to the form element.                                                                                      |
+
+| Data attribute   | Value                    | Description                            |
+| ---------------- | ------------------------ | -------------------------------------- |
+| `data-current`   | `number`                 | One-based position of the active item. |
+| `data-total`     | `number`                 | Number of enabled items.               |
+| `data-first`     | present                  | The active item is the first one.      |
+| `data-last`      | present                  | The active item is the last one.       |
+| `data-shortcuts` | `"letters" \| "numbers"` | Mirrors `shortcuts`.                   |
+
+### QuestionnaireProgress
+
+Announces the position of the active item. It renders "Question 2 of 3" by
+default and exposes `role="progressbar"` with the current values.
+
+| Prop       | Type                    | Default | Description                           |
+| ---------- | ----------------------- | ------- | ------------------------------------- |
+| `as`       | `ValidComponent`        | `"div"` | Custom render target.                 |
+| `...props` | `ComponentProps<"div">` | -       | Props spread to the progress element. |
+
+It carries the same `data-current`, `data-total`, `data-first`, and
+`data-last` attributes as the root.
+
+### QuestionnaireItem
+
+One question, rendered as a `fieldset`. Only the active item is visible.
+
+| Prop             | Type                                        | Default | Description                                                         |
+| ---------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------- |
+| `name`           | `string`                                    | -       | Required. The form field name of the answers.                       |
+| `required`       | `boolean`                                   | `false` | Requires an answer before moving on. Optional items can be skipped. |
+| `multiple`       | `boolean`                                   | `false` | Renders checkboxes instead of radios.                               |
+| `disabled`       | `boolean`                                   | `false` | Removes the item from the flow.                                     |
+| `invalid`        | `boolean`                                   | -       | Marks the item invalid, for validation done by the host.            |
+| `onStatusChange` | `(status: QuestionnaireItemStatus) => void` | -       | Called when the status changes.                                     |
+| `...props`       | `ComponentProps<"fieldset">`                | -       | Props spread to the fieldset.                                       |
+
+| Data attribute  | Value                                         | Description                     |
+| --------------- | --------------------------------------------- | ------------------------------- |
+| `data-status`   | `"unanswered"` \| `"answered"` \| `"skipped"` | Whether the item has an answer. |
+| `data-active`   | present                                       | The item is the active one.     |
+| `data-required` | present                                       | Mirrors `required`.             |
+| `data-multiple` | present                                       | Mirrors `multiple`.             |
+| `data-disabled` | present                                       | Mirrors `disabled`.             |
+| `data-invalid`  | present                                       | The item failed validation.     |
+
+### QuestionnaireTitle
+
+The question, rendered as the item's `legend`. Polymorphic through `as`.
+
+### QuestionnaireDescription
+
+Supporting text, rendered as a `p` and associated with the item through
+`aria-describedby`. Polymorphic through `as`.
+
+### QuestionnaireChoices
+
+The container for the item's answers. Carries `data-shortcuts` while shortcuts
+are on. Polymorphic through `as`.
+
+### QuestionnaireChoice
+
+A fixed answer: a `label` that wraps a native radio or checkbox input, the
+answer text, and its shortcut key.
+
+| Prop             | Type                                             | Default | Description                                      |
+| ---------------- | ------------------------------------------------ | ------- | ------------------------------------------------ |
+| `value`          | `string`                                         | -       | Required. The submitted value.                   |
+| `defaultChecked` | `boolean`                                        | -       | Whether the answer is selected initially.        |
+| `checked`        | `boolean`                                        | -       | Whether the answer is selected, when controlled. |
+| `disabled`       | `boolean`                                        | -       | Disables the answer.                             |
+| `onChange`       | `JSX.EventHandlerUnion<HTMLInputElement, Event>` | -       | The native change event of the input.            |
+| `...props`       | `ComponentProps<"label">`                        | -       | Props spread to the label.                       |
+
+| Data attribute                    | Value                     | Description                        |
+| --------------------------------- | ------------------------- | ---------------------------------- |
+| `data-checked` / `data-unchecked` | present                   | Whether the answer is selected.    |
+| `data-type`                       | `"radio"` \| `"checkbox"` | Mirrors the item's `multiple`.     |
+| `data-shortcut`                   | `string`                  | The assigned shortcut key, if any. |
+| `data-disabled`                   | present                   | The answer is disabled.            |
+| `data-invalid`                    | present                   | The item failed validation.        |
+
+The styled component renders `QuestionnaireChoiceDescription` as a muted
+`span` for secondary text inside a choice.
+
+### QuestionnaireInput
+
+A freeform answer. Typing into it answers the item; it can stand alone or
+follow the fixed choices as an alternative answer.
+
+| Prop           | Type                                                  | Default  | Description                                                                   |
+| -------------- | ----------------------------------------------------- | -------- | ----------------------------------------------------------------------------- |
+| `type`         | `QuestionnaireInputType`                              | `"text"` | One of the text-like input types, such as `"text"`, `"email"`, or `"number"`. |
+| `defaultValue` | `string`                                              | -        | The initial value.                                                            |
+| `value`        | `string`                                              | -        | The value, when controlled.                                                   |
+| `onInput`      | `JSX.EventHandlerUnion<HTMLInputElement, InputEvent>` | -        | Called on every input event.                                                  |
+| `...props`     | `ComponentProps<"input">`                             | -        | Props spread to the input.                                                    |
+
+| Data attribute               | Value   | Description                    |
+| ---------------------------- | ------- | ------------------------------ |
+| `data-filled` / `data-empty` | present | Whether the input has a value. |
+| `data-disabled`              | present | The input is disabled.         |
+| `data-invalid`               | present | The item failed validation.    |
+
+### QuestionnaireError
+
+The validation message of the item, shown only while it is invalid. It defaults
+to "Choose an answer to continue." for required items.
+
+### QuestionnaireActions
+
+A styled-only layout row for the navigation buttons.
+
+### QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit
+
+Navigation buttons. Each one shows only when it applies: Previous after the
+first item, Skip on optional items, Next before the last item, and Submit on
+the last item. Hidden buttons stay mounted, `hidden` and `inert`.
+
+| Prop       | Type                       | Default                                                  | Description                                |
+| ---------- | -------------------------- | -------------------------------------------------------- | ------------------------------------------ |
+| `variant`  | `Button` variant           | `"outline"` (Previous, Skip), `"default"` (Next, Submit) | Styled component only.                     |
+| `size`     | `Button` size              | `"default"`                                              | Styled component only.                     |
+| `children` | `JSX.Element`              | `"Previous"`, `"Skip"`, `"Next"`, `"Submit"`             | The button label.                          |
+| `as`       | `ValidComponent`           | `"button"`                                               | Unstyled parts only: custom render target. |
+| `...props` | `ComponentProps<"button">` | -                                                        | Props spread to the button.                |
+
+| Data attribute                 | Value                                         | Description                                    |
+| ------------------------------ | --------------------------------------------- | ---------------------------------------------- |
+| `data-status`                  | `"unanswered"` \| `"answered"` \| `"skipped"` | The status of the active item.                 |
+| `data-visible` / `data-hidden` | present                                       | Whether the button applies to the active item. |
+| `data-shortcut`                | `"Enter"`                                     | Present on Next and Submit while visible.      |
+| `data-disabled`                | present                                       | The button is disabled.                        |

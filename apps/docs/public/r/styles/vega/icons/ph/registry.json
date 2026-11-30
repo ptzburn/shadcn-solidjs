@@ -464,6 +464,22 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "dependencies": [
+        "@ptzburn/shadcn-solid@^0.3.0-beta.0",
+        "@kobalte/core@2.0.0"
+      ],
+      "devDependencies": [
+        "unplugin-icons",
+        "@iconify-json/ph"
+      ],
+      "registryDependencies": [
+        "https://shadcn-solidjs.com/r/styles/vega/icons/ph/button.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "radio-group",
       "type": "registry:ui",
       "dependencies": [

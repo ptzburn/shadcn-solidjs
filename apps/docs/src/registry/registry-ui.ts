@@ -492,6 +492,18 @@ export const ui: Registry = [
     ],
   },
   {
+    name: "questionnaire",
+    type: "ui",
+    dependencies: ["@ptzburn/shadcn-solid@^0.3.0-beta.0", "@kobalte/core"],
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "ui/questionnaire.tsx",
+        type: "ui",
+      },
+    ],
+  },
+  {
     name: "radio-group",
     type: "ui",
     dependencies: ["@kobalte/core"],

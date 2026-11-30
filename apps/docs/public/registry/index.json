@@ -475,6 +475,20 @@
     "type": "ui"
   },
   {
+    "name": "questionnaire",
+    "dependencies": [
+      "@ptzburn/shadcn-solid@^0.3.0-beta.0",
+      "@kobalte/core"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "files": [
+      "ui/questionnaire.tsx"
+    ],
+    "type": "ui"
+  },
+  {
     "name": "radio-group",
     "dependencies": [
       "@kobalte/core"
