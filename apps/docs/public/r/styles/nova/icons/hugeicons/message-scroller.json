@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "dependencies": [
     "@ptzburn/shadcn-solid@^0.3.0-beta.0",
-    "@kobalte/core@2.0.0"
+    "@kobalte/core@2.1.0"
   ],
   "devDependencies": [
     "unplugin-icons",
