@@ -28,6 +28,8 @@ minimumReleaseAgeExclude:
   - "@solidjs/signals@2.0.4"
   - "@solidjs/web@2.0.4"
   - solid-js@2.0.4
+  # Kobalte 2.1.0, published 2026-12-05.
+  - "@kobalte/core@2.1.0"
 
 # Vite+ bundles Vite; `vite` is aliased onto that copy so every plugin and
 # the app resolve the same one, and the override keeps a dependency from
